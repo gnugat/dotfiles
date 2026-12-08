@@ -1,11 +1,11 @@
 {
-  "permissions": {
-    "defaultMode": "default"
-  },
   "attribution": {
     "commit": "",
     "pr": "",
     "sessionUrl": false
+  },
+  "permissions": {
+    "defaultMode": "default"
   },
   "model": "opus",
   "statusLine": {
@@ -15,7 +15,7 @@
   "effortLevel": "medium",
   "modelSettings": {
     "claude-haiku-5-5": {
-      "autoCompactWindow": 100000
+      "autoCompactWindow": "auto"
     }
   },
   "tui": "fullscreen",
