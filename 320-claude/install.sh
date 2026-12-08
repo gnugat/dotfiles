@@ -32,6 +32,9 @@ ln -nsf \
 ln -nsf \
     "${_SSDF_PACKAGE_DIR}/config/settings.json" \
     "${HOME}/.claude/settings.json"
+ln -nsf \
+    "${_SSDF_PACKAGE_DIR}/config/CLAUDE.md" \
+    "${HOME}/.claude/CLAUDE.md"
 
 ## ─────────────────────────────────────────────────────────────────────────────
 ## ➕ Additional config / install
