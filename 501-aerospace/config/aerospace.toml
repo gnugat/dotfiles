@@ -4,6 +4,13 @@
 # ──────────────────────────────────────────────────────────────────────────────
 
 ## ─────────────────────────────────────────────────────────────────────────────
+## Config version (when omitted, AeroSpace falls back to 1 and shows a warning).
+##
+## See: https://nikitabobko.github.io/AeroSpace/guide#config-version
+## ─────────────────────────────────────────────────────────────────────────────
+config-version = 2
+
+## ─────────────────────────────────────────────────────────────────────────────
 ## Start AeroSpace at login to macOS user sesion.
 ## ─────────────────────────────────────────────────────────────────────────────
 start-at-login = true
@@ -27,6 +34,14 @@ exec-on-workspace-change = [
     '-c',
     'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
 ]
+
+## ─────────────────────────────────────────────────────────────────────────────
+## Workspaces to keep alive, even when they contain no windows.
+##
+## Keep in sync with the `workspace` key bindings below:
+## since `config-version = 2`, AeroSpace no longer infers them from there.
+## ─────────────────────────────────────────────────────────────────────────────
+persistent-workspaces = ['1', '2', '4', '5', '6', '7', 'd']
 
 ## ─────────────────────────────────────────────────────────────────────────────
 ## Default layout.
