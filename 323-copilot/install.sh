@@ -23,7 +23,14 @@ _ssdf_install_with_package_manager "${_SSDF_PACKAGE_DIR}" "${SSDF_PACKAGE_MANAGE
 ## 🔗 Symbolic links.
 ## ─────────────────────────────────────────────────────────────────────────────
 
-## N/A
+mkdir -p "${HOME}/.copilot"
+ln -nsf \
+    "${_SSDF_PACKAGE_DIR}/config/settings.json" \
+    "${HOME}/.copilot/settings.json"
+### Same global instructions as Claude Code
+ln -nsf \
+    "${SSDF_ROOT_DIR}/320-claude/config/CLAUDE.md" \
+    "${HOME}/.copilot/copilot-instructions.md"
 
 ## ─────────────────────────────────────────────────────────────────────────────
 ## ➕ Additional config / install
