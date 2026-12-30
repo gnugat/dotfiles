@@ -7,4 +7,5 @@
 
 _SSDF_PACKAGE_DIR="$(dirname "$(readlink -f "${BASH_SOURCE[0]:-$0}")")"
 
+sudo apt-get -qqy install fontconfig unzip
 source "${_SSDF_PACKAGE_DIR}/__curl.sh"

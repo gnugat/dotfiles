@@ -33,7 +33,7 @@ ln -nsf "${_SSDF_PACKAGE_DIR}/config/vimrc" ~/.vimrc
 if [ ! -e ~/.vim/autoload/plug.vim ]; then
     curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
         https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-    vim +PlugInstall +qall
+    vim +'PlugInstall --sync' +qall
 fi
 
 _ssdf_echo_success "${_SSDF_PACKAGE_NAME} installed"

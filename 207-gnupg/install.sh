@@ -28,11 +28,19 @@ chmod 700 "${HOME}/.config/gnupg"
 ln -nsf \
     "${_SSDF_PACKAGE_DIR}/config/envvars.gnupg.sh" \
     "${HOME}/.config/gnupg/envvars.gnupg.sh"
+
+## `gpg-agent.conf` uses pinentry-mac, elsewhere we rely on the system's pinentry
+_SSDF_GPG_AGENT_CONFIG_FILE='gpg-agent.conf'
+if [ "Darwin" != "$(uname)" ]; then
+    _SSDF_GPG_AGENT_CONFIG_FILE='gpg-agent.linux.conf'
+fi
 ln -nsf \
-    "${_SSDF_PACKAGE_DIR}/config/gpg-agent.conf" \
+    "${_SSDF_PACKAGE_DIR}/config/${_SSDF_GPG_AGENT_CONFIG_FILE}" \
     "${HOME}/.config/gnupg/gpg-agent.conf"
 
-chmod 600 "${HOME}/.config/gnupg"/*
+## Directories (eg `private-keys-v1.d`) need `x`, or gpg can't open the keys
+find "${HOME}/.config/gnupg" -type d -exec chmod 700 {} +
+find "${HOME}/.config/gnupg" -type f -exec chmod 600 {} +
 
 ## ─────────────────────────────────────────────────────────────────────────────
 ## ➕ Additional config / install

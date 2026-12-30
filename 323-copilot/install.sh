@@ -36,6 +36,11 @@ ln -nsf \
 ## ➕ Additional config / install
 ## ─────────────────────────────────────────────────────────────────────────────
 
+### `npx` comes from nvm, which isn't loaded in non interactive shells
+if [ -s "${HOME}/.config/nvm/nvm.sh" ]; then
+    source "${HOME}/.config/nvm/nvm.sh"
+fi
+
 ### 🧠 Skills (https://github.com/mattpocock/skills), into ~/.agents/skills
 npx -y skills@latest add mattpocock/skills --global --agent github-copilot --skill '*' --yes
 

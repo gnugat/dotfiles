@@ -17,6 +17,11 @@ _ssdf_echo_section_title "Installing ${_SSDF_PACKAGE_NAME}..."
 ## ─────────────────────────────────────────────────────────────────────────────
 
 ## If not provided, setting PHP version to defaults
+_ssdf_select_package_manager
+if [[ -z "${SSDF_PHP_VERSION}" && "${SSDF_PACKAGE_MANAGER}" == "apt" ]]; then
+    ## Ubuntu only packages one PHP version per release (eg 8.3 for 24.04)
+    SSDF_PHP_VERSION="$(apt-cache depends php | sed -nE 's/.*Depends: php([0-9]+\.[0-9]+)$/\1/p' | head -n 1)"
+fi
 export SSDF_PHP_VERSION="${SSDF_PHP_VERSION:-8.4}"
 
 ## Saving PHP version preference
