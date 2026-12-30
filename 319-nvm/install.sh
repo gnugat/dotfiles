@@ -37,7 +37,8 @@ _ssdf_append_source \
     "${HOME}/.config/nvm/boot.nvm.sh"
 
 source "${HOME}/.config/nvm/nvm.sh"
-nvm install node
+nvm install --lts
+nvm alias default 'lts/*'
 
 npm config set cache "${HOME}/.cache/npm"
 npm config set init-module "${HOME}/.config/npm/config/npm-init.js"

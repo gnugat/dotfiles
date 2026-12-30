@@ -3,7 +3,7 @@
 ## PHP
 
 Select the version of PHP to install by setting the `SSDF_PHP_VERSION` envvar
-(defaults to `8.3`), e.g.:
+(defaults to `8.4`, or to the version packaged by Ubuntu, eg `8.3` for 24.04), e.g.:
 
 ```console
 # Change the value in ~/.config/php/envvars.php.sh

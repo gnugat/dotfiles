@@ -89,7 +89,8 @@ let g:vdebug_options = {
 "" catppuccin machiatto
 "" ─────────────────────────────────────────────────────────────────────────────
 set termguicolors
-colorscheme catppuccin_macchiato
+"" `silent!`: the theme is missing until the first `:PlugInstall`
+silent! colorscheme catppuccin_macchiato
 
 "" ─────────────────────────────────────────────────────────────────────────────
 "" fzf

@@ -4,7 +4,8 @@ Node Version Manager.
 
 ```console
 # Install
-nvm install node # "node" is an alias for the latest version
+nvm install --lts # latest Long Term Support version (installed by default)
+nvm install node # "node" is an alias for the latest version (can be an alpha)
 nvm install 14.7.0 # or 16.3.0, 12.22.1, etc
 
 # Use
