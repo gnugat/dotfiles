@@ -5,13 +5,17 @@
 # gh is not in Ubuntu's default registry, using GitHub's official apt repository.
 # ──────────────────────────────────────────────────────────────────────────────
 
-if ! command -v gh &>/dev/null; then
+_SSDF_GH_KEYRING='/etc/apt/keyrings/githubcli-archive-keyring.gpg'
+_SSDF_GH_KEYRING_TMP="$(mktemp)"
+
+# Always refreshing the key, as GitHub replaces it when it expires (eg 2026-09-05)
+if curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg -o "${_SSDF_GH_KEYRING_TMP}"; then
     sudo mkdir -p -m 755 /etc/apt/keyrings
-    wget -qO- https://cli.github.com/packages/githubcli-archive-keyring.gpg \
-        | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null
-    sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
-    echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+    sudo install -m 644 "${_SSDF_GH_KEYRING_TMP}" "${_SSDF_GH_KEYRING}"
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=${_SSDF_GH_KEYRING}] https://cli.github.com/packages stable main" \
         | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
     sudo apt-get update -qq
 fi
+rm -f "${_SSDF_GH_KEYRING_TMP}"
+
 sudo apt-get -qqy install gh
