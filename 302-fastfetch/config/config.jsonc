@@ -82,16 +82,17 @@
       "format": "{pretty-name} {version}"
     },
     {
+      // Hidden when not installed (eg on Ubuntu), same for SketchyBar
       "type": "command",
       "key": "│ ├\uf197 AeroSpace",
       "keyColor": "yellow",
-      "text": "echo $(aerospace --version | head -n 1 | cut -d' ' -f5)"
+      "text": "command -v aerospace >/dev/null && echo $(aerospace --version | head -n 1 | cut -d' ' -f5)"
     },
     {
       "type": "command",
       "key": "│ ├\uf0c9 SketchyBar",
       "keyColor": "yellow",
-      "text": "echo $(sketchybar --version | cut -d- -f2)"
+      "text": "command -v sketchybar >/dev/null && echo $(sketchybar --version | cut -d- -f2)"
     },
     {
       "type": "font",
